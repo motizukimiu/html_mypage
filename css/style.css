@@ -1,0 +1,318 @@
+@charset "UTF-8";
+
+/* --- 全体・テーマカラーの再定義 --- */
+:root {
+  --main-pink: #ffb7c5;
+  --dark-pink: #fca3b7;
+  --bg-color: #fff9f9;
+  --text-color: #4a4a4a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--dark-pink);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* --- ヘッダーのデザイン（追加） --- */
+header {
+  background-color: #ffffff;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid var(--main-pink);
+}
+
+#global_navi ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+#global_navi a {
+  display: block;
+  padding: 10px 15px;
+  color: #555;
+  font-weight: bold;
+}
+
+#global_navi li.current a,
+#global_navi a:hover {
+  color: var(--main-pink);
+  border-bottom: 2px solid var(--main-pink);
+}
+
+/* --- パンくずリストのデザイン（バグ修正） --- */
+.breadcrumb {
+  max-width: 1200px;
+  /* 全体の幅に合わせました */
+  margin: 15px auto 0;
+  padding: 0 20px;
+}
+
+.breadcrumb ol {
+  display: flex !important;
+  /* 強制的に横並びを適用 */
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 8px 15px;
+  background: #fff;
+  border-radius: 20px;
+  font-size: 13px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* 確実に「>」が出るように調整 */
+.breadcrumb li+li::before {
+  content: ">";
+  padding: 0 8px;
+  color: #ccc;
+  display: inline-block;
+}
+
+.breadcrumb a {
+  color: #888;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--dark-pink);
+}
+
+.breadcrumb li[aria-current="page"] {
+  color: var(--dark-pink);
+  font-weight: bold;
+}
+
+/* --- メインビジュアル --- */
+#main_visual {
+  max-width: 1200px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+}
+
+#main_visual img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+/* ==========================================================================
+   ★解決：サイドバーを右横に並べるレイアウト設定（新しく追記）
+   ========================================================================== */
+#wrapper {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: flex;
+  /* これでメインとサイドバーが左右に並びます */
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  /* 左右のあいだの隙間 */
+}
+
+/* 左側のメインエリア */
+#main {
+  flex: 1;
+  /* 横幅の残りをすべて使う */
+  min-width: 0;
+}
+
+/* 右側のサイドバー */
+#sidebar {
+  width: 280px;
+  /* バナーのサイズに合わせて280pxに固定 */
+  flex-shrink: 0;
+  /* 画面が狭くなっても縮ませない */
+}
+
+/* ==========================================================================
+   コンテンツ部分（あなたのデザインを維持）
+   ========================================================================== */
+/* ホーム専用：動画 & SNS */
+.video_mock {
+  background: #333;
+  color: #fff;
+  padding: 80px 20px;
+  text-align: center;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.timeline_post {
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border-left: 4px solid var(--main-pink);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+.post_date {
+  font-size: 12px;
+  color: #999;
+}
+
+/* 新着ニュース (dl用に追加) */
+#news dl {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+#news dt {
+  font-weight: bold;
+  color: #888;
+  margin-top: 10px;
+}
+
+#news dd {
+  margin-bottom: 10px;
+  padding-left: 5px;
+}
+
+/* --- ギャラリー（1枚ずつ縦に並べる設定） --- */
+.gallery_grid {
+  display: flex;
+  flex-direction: column;
+  /* 2列にせず、上から下へ縦一列に並べる */
+  gap: 35px;
+  /* 写真と写真の上下の隙間を少し広めにあける */
+  max-width: 700px;
+  /* 写真が大きくなりすぎないように全体の幅を制限 */
+  margin: 0 auto;
+  /* 大きな写真が画面の真ん中に来るようにする */
+}
+
+.gallery_grid figure {
+  background: #fff;
+  padding: 15px;
+  /* 写真のまわりの白いフチを少し太くしてポラロイド風に */
+  border-radius: 12px;
+  /* 角を少し丸くして可愛く */
+  box-shadow: 0 4px 12px rgba(255, 183, 197, 0.3);
+  /* ピンクみのある柔らかい影をつける */
+}
+
+.gallery_grid img {
+  width: 100%;
+  /* 白い枠いっぱいに写真を広げる */
+  height: auto;
+  border-radius: 8px;
+  /* 写真自体の角も少し丸くする */
+  display: block;
+}
+
+.gallery_grid figcaption {
+  font-size: 14px;
+  /* 文字を少しだけ大きく見やすく */
+  font-weight: bold;
+  /* 文字を太字にして目立たせる */
+  text-align: center;
+  margin-top: 12px;
+  /* 写真と文字の間の隙間 */
+  color: var(--text-color);
+}
+
+/* アクセス（地図） */
+.map_wrapper {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+
+/* --- サイドバー（調整） --- */
+#sidebar h2 {
+  font-size: 16px;
+  margin: 25px 0 12px;
+  border-bottom: 2px solid var(--main-pink);
+  padding-bottom: 5px;
+  color: #333;
+}
+
+#sidebar section id="side_links" h2:first-child {
+  margin-top: 0;
+}
+
+#sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#sidebar li {
+  margin-bottom: 12px;
+}
+
+/* サイドバー画像共通 */
+#sidebar img {
+  border-radius: 4px;
+  transition: opacity 0.2s, transform 0.2s;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+#sidebar img:hover {
+  opacity: 0.8;
+  transform: scale(1.02);
+}
+
+/* ロゴ */
+.logo {
+  width: 250px;
+  /* ヘッダー用に少し調整 */
+  height: auto;
+  display: block;
+}
+
+/* --- フッター（追加） --- */
+footer {
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 50px;
+}
+
+#footer_nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  list-style: none;
+  margin-bottom: 15px;
+}
+
+#footer_nav a {
+  color: #fff;
+  font-size: 14px;
+}
+
+#footer_nav a:hover {
+  color: var(--main-pink);
+}
+
+footer small {
+  font-size: 12px;
+  color: #aaa;
+}
